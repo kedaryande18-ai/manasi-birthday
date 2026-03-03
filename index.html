@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happiest Birthday Manasi ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+    text-align: center;
+    color: white;
+}
+
+/* MANASI Background */
+body::before {
+    content: " MANASI   MANASI   MANASI   MANASI   MANASI   MANASI   MANASI   MANASI ";
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    font-size: 90px;
+    color: rgba(255,255,255,0.05);
+    white-space: pre-wrap;
+    line-height: 140px;
+    transform: rotate(-30deg);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.main {
+    position: relative;
+    z-index: 1;
+    padding: 40px;
+}
+
+.section { margin: 50px 0; }
+
+button {
+    padding: 12px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #ff4d6d;
+    color: white;
+}
+
+/* Timeline */
+.timeline {
+    max-width: 600px;
+    margin: auto;
+    text-align: left;
+}
+.timeline div {
+    background: rgba(255,255,255,0.15);
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 10px;
+}
+
+/* Photo Gallery */
+.photo-gallery {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+.photo-gallery img {
+    width: 180px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+}
+.photo-gallery img:hover { transform: scale(1.1); }
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+@keyframes float {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: 0;
+    animation: fall 3s linear infinite;
+}
+@keyframes fall {
+    from { transform: translateY(0); }
+    to { transform: translateY(100vh); }
+}
+
+.hidden { display: none; }
+
+.big-message {
+    background: rgba(255,255,255,0.15);
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.8;
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+#cinematic {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background: black;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 10000;
+    animation: fadeOut 3s ease 4s forwards;
+}
+
+.cinematic-text {
+    animation: fadeIn 3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+    to { opacity: 0; visibility: hidden; }
+}
+
+
+/* Lock Screen */
+#lockScreen {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+.lock-box {
+    background: rgba(255,255,255,0.2);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+.lock-box input {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    width: 200px;
+}
+
+.slideshow-container {
+    max-width: 500px;
+    margin: auto;
+    position: relative;
+}
+
+.slides {
+    width: 100%;
+    border-radius: 15px;
+    display: none;
+    animation: fade 1.5s;
+}
+
+@keyframes fade {
+    from { opacity: .4 }
+    to { opacity: 1 }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="cinematic">
+    <div class="cinematic-text">
+        <h1>Some stories deserve more than just words...</h1>
+        <p>This one is for you, Manasi ❤️</p>
+    </div>
+</div>
+
+<!-- Lock Screen -->
+<div id="lockScreen">
+    <div class="lock-box">
+        <h2>🔒 This website is only for Manasi 💖</h2>
+        <p>Enter the secret password</p>
+        <input type="password" id="passwordInput" placeholder="Enter Password">
+        <br><br>
+        <button onclick="checkPassword()">Unlock ❤️</button>
+        <p id="errorMsg"></p>
+    </div>
+</div>
+
+<div class="main">
+
+<h1>🎉 Happy Birthday Manasi ❤️</h1>
+
+<!-- Typewriter -->
+<div class="section">
+    <h2 id="typewriter"></h2>
+</div>
+
+<!-- Birthday Counter -->
+<div class="section">
+    <h2>🎂 You have been alive for:</h2>
+    <h3 id="counter"></h3>
+</div>
+
+<!-- Timeline -->
+<div class="section">
+    <h2>📖 Our Beautiful Journey</h2>
+    <div class="timeline">
+        <div>💫 The day we first met</div>
+        <div>💬 Our first long conversation</div>
+        <div>❤️ The moment I realized I love you</div>
+        <div>🌈 Every memory we created together</div>
+    </div>
+</div>
+
+<!-- Photos -->
+<div class="section">
+    <h2>📸 Our Beautiful Memories</h2>
+    <div class="slideshow-container">
+        <img class="slides" src="photo01.jpg">
+        <img class="slides" src="photo02.jpg">
+        <img class="slides" src="photo03.jpg">
+        <img class="slides" src="photo04.jpg">
+        <img class="slides" src="photo05.jpg">
+        <img class="slides" src="photo06.jpg">
+        <img class="slides" src="photo07.jpg">
+        <img class="slides" src="photo08.jpg">
+        <img class="slides" src="photo09.jpg">
+        <img class="slides" src="photo10.jpg">
+        <img class="slides" src="us01.jpg">
+        <img class="slides" src="us02.jpg">
+        <img class="slides" src="us04.jpg">
+        <img class="slides" src="us05.jpg">
+        <img class="slides" src="us06.jpg">
+        <img class="slides" src="us07.jpg">
+        <img class="slides" src="us08.jpg">
+        <img class="slides" src="us09.jpg">
+    </div>
+</div>
+
+<!-- Why I Love You -->
+<div class="section">
+    <h2>💖 Why I Love You</h2>
+    <p>Your smile makes my worst days better.</p>
+    <p>You understand me like no one else.</p>
+    <p>You are my comfort and happiness.</p>
+</div>
+
+<!-- Surprise -->
+<div class="section">
+    <button onclick="showSurprise()">Click For Surprise 🎁</button>
+    <div id="surprise" class="hidden">
+        <h2>✨ You Are My Forever Person ❤️</h2>
+    </div>
+</div>
+
+<!-- Secret Button -->
+<div class="section">
+    <button onclick="showSecret()">Secret Button 🤫</button>
+    <div id="secret" class="hidden">
+        <h2>I would choose you in every lifetime 💞</h2>
+    </div>
+</div>
+
+<!-- Big Personal Message -->
+<div class="section">
+    <h2>💌 A Message From My Heart</h2>
+    <div class="big-message">
+        Heyy baachhha, 
+HAPPY HAPPY BIRTHDAY MY LITTLE GIRL❤️😊 TODAY U HAVE BEEN 3 YRS OLD, FOR ENTIRE WORLD U WILL BE TURNING 21 YR OLD BUT FOR ME U WILL BE 3 YRS OLD BCUZ ITS OUR MATHS 2+1=3.......ITS BEEN 3 YRS WE R TOGHETER AND THIS 3 YRS WERE THE BEST 3 YRS OF MY LIFE AND I PRAY TO GOD THAT U GET EVERYTHING U WANT IN UR LIFE MAY GOD FULFIL UR EVERY WUSH AND U BE THE HAPPIEST GIRL .....HAPPY 3RD BIRTHDAY BABY GIRL❤️❤️❤️❤️❤️
+    </div>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<script>
+
+function checkPassword() {
+    const correctPassword = "071223";
+    const enteredPassword = document.getElementById("passwordInput").value;
+
+    if (enteredPassword === correctPassword) {
+        document.getElementById("lockScreen").style.display = "none";
+
+        const music = document.getElementById("bgMusic");
+        music.play().catch(error => {
+            console.log("Autoplay blocked:", error);
+        });
+
+    } else {
+        document.getElementById("errorMsg").innerText = "Wrong password 😢";
+    }
+}
+
+/* Typewriter */
+const text = "On your special day, I just want to remind you how special you are to me ❤️";
+let i = 0;
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("typewriter").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 50);
+    }
+}
+typeWriter();
+
+/* Birthday Counter */
+function updateCounter() {
+    const birthDate = new Date("March 20, 2005 00:00:00").getTime();
+    const now = new Date().getTime();
+    const diff = now - birthDate;
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const years = Math.floor(days / 365);
+    const remainingDays = days % 365;
+    document.getElementById("counter").innerHTML =
+        years + " Years & " + remainingDays + " Days";
+}
+updateCounter();
+
+/* Floating Hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 500);
+
+/* Confetti */
+function showSurprise() {
+    document.getElementById("surprise").classList.remove("hidden");
+    for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor =
+            "hsl(" + Math.random() * 360 + ", 100%, 50%)";
+        confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 3000);
+    }
+}
+
+function showSecret() {
+    document.getElementById("secret").classList.remove("hidden");
+}
+
+let slideIndex = 0;
+showSlides();
+
+function showSlides() {
+    let slides = document.getElementsByClassName("slides");
+    for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+    }
+    slideIndex++;
+    if (slideIndex > slides.length) { slideIndex = 1 }
+    slides[slideIndex-1].style.display = "block";
+    setTimeout(showSlides, 3000);
+}
+
+</script>
+
+</body>
+</html>
